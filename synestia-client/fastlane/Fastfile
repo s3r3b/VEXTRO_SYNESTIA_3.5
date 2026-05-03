@@ -1,0 +1,7 @@
+default_platform(:android)
+platform :android do
+  desc "Automated screenshots and metadata update"
+  lane :update_store do
+    upload_to_play_store(track: 'internal')
+  end
+end

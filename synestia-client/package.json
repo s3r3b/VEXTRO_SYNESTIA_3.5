@@ -1,0 +1,36 @@
+{
+  "name": "synestia-client",
+  "version": "1.0.0-RC1",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "postinstall": "patch-package",
+    "handover": "npx expo prebuild --clean"
+  },
+  "dependencies": {
+    "@connectrpc/connect": "^2.0.1",
+    "@connectrpc/connect-web": "^2.0.1",
+    "@shopify/react-native-skia": "^2.2.14",
+    "@supabase/supabase-js": "^2.48.1",
+    "expo": "54.0.6",
+    "expo-file-system": "~19.0.21",
+    "expo-status-bar": "~3.0.9",
+    "patch-package": "^8.0.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-get-random-values": "^1.11.0",
+    "react-native-mmkv": "4.3.1",
+    "react-native-reanimated": "~4.1.0",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-url-polyfill": "^2.0.0",
+    "react-native-worklets": "^0.5.0",
+    "zustand": "5.0.12"
+  },
+  "private": true
+}

@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package synestia.brain;
+
+message GetNotebooksRequest {}
+
+message Notebook {
+  string id = 1;
+  string title = 2;
+  string created_at = 3;
+}
+
+message GetNotebooksResponse {
+  repeated Notebook notebooks = 1;
+}
+
+message GetPageDataRequest {
+  string page_id = 1;
+}
+
+message GetPageDataResponse {
+  bytes page_blob = 1;
+}
+
+message AudioSyncRequest {
+  bytes audio_chunk = 1;
+  int64 timestamp_ms = 2;
+  float current_pressure = 3;
+}
+
+message AudioSyncResponse {
+  string status = 1;
+  int64 processed_timestamp = 2;
+}
+
+message QuantumSolveRequest {
+  string image_b64 = 1;
+}
+
+message QuantumSolveResponse {
+  string solution_text = 1;
+}
+
+service BrainService {
+  rpc GetNotebooks(GetNotebooksRequest) returns (GetNotebooksResponse);
+  rpc GetPageData(GetPageDataRequest) returns (GetPageDataResponse);
+  rpc StreamAudioSync(stream AudioSyncRequest) returns (stream AudioSyncResponse);
+  rpc SolveQuantum(QuantumSolveRequest) returns (QuantumSolveResponse);
+}

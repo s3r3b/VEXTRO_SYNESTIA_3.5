@@ -1,0 +1,90 @@
+# =========================
+# ZALEŻNOŚCI (ABSOLUTNA PODSTAWA)
+# =========================
+# Jak wrzucisz node_modules do repo, to zarżniesz Gita na amen.
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# =========================
+# ZMIENNE ŚRODOWISKOWE I SEKRETY
+# =========================
+# Twój komunikator ma być E2EE. Jak wyciekną klucze z backendu, to jest kupa.
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+
+# =========================
+# ATELIER-GRPC-BACKEND-NODE
+# =========================
+# Wyniki kompilacji TypeScriptu
+dist/
+build/
+# UWAGA do src/gen: Z reguły wygenerowanego kodu gRPC (schema_connect.ts, schema_pb.ts) 
+# można nie commitować i generować go przy buildzie (np. przez buf generate), 
+# ale to zależy od Twojego workflow. Jeśli generujesz w locie, odkomentuj linię niżej:
+# atelier-grpc-backend-node/src/gen/
+
+# =========================
+# SYNESTIA-CLIENT (EXPO / REACT NATIVE)
+# =========================
+# Cache z Expo
+.expo/
+# Pliki budowania dla poszczególnych platform
+synestia-client/.expo-shared/
+synestia-client/web-build/
+synestia-client/dist/
+
+# Jeśli używasz Continuous Native Generation (Prebuild) w Expo, to foldery android i ios 
+# powinny być ignorowane. Jeśli jednak robiłeś "expo eject" / masz Bare Workflow 
+# (co sugeruje obecność Fastlane), zignoruj tylko pliki buildów wewnątrz tych folderów:
+synestia-client/android/build/
+synestia-client/android/app/build/
+synestia-client/android/.gradle
+synestia-client/ios/build/
+synestia-client/ios/Pods/
+
+# Pliki konfiguracyjne i klucze platform mobilnych (nie commituj certyfikatów!)
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# =========================
+# IDE / OS
+# =========================
+.DS_Store
+.vscode/
+Thumbs.db
+
+
+
+#node_modules (Zależności)
+#Dlaczego ignorujemy: To cudzy kod, który waży setki megabajtów i jest różny dla Windowsa, Linuxa czy macOS.
+
+#Jak odzyskujesz: Wchodzisz w folder projektu i wpisujesz w terminalu npm install. Menadżer pakietów odczytuje plik package.json (który jest w Twoim repozytorium) jako listę zakupów, łączy się z serwerami i pobiera idealnie dopasowane, świeże paczki pod Twój nowy sprzęt.
+
+#.expo, dist/, build/ (Wygenerowane paczki)
+
+#Dlaczego ignorujemy: To są pliki wynikowe. Kod skompilowany z Twojego TypeScriptu. Pchanie tego do Gita to jak trzymanie upieczonego ciasta w szafce z przepisami.
+
+#Jak odzyskujesz: Wpisujesz npx expo start albo npm run dev. Kompilator bierze Twój czysty kod i buduje te foldery od zera w pamięci lub na dysku Twojego nowego komputera.
+
+#.cxx, .gradle, android/build/ (Artefakty C++ i Javy dla S-Pen)
+
+#Dlaczego ignorujemy: Pliki kompilacji natywnej są w 100% zależne od architektury procesora maszyny, na której pracujesz. Plik zbudowany na starym laptopie nie ruszy na nowym PC.
+
+#Jak odzyskujesz: Gdy odpalasz budowanie aplikacji na Androida, system Gradle automatycznie pobiera potrzebne SDK, kompiluje Twój kod C++ w locie i odtwarza te foldery.
+
+#.env (Sekrety i Hasła)
+
+#Dlaczego ignorujemy: Bezpieczeństwo. Wrzucenie haseł na GitHuba to wyrok śmierci dla projektu. Boty skanują takie pliki w sekundę.
+
+#Jak odzyskujesz: Zostawiasz w repozytorium plik .env.example z pustymi polami (np. SUPABASE_KEY=). Na nowym PC robisz kopię tego pliku, nazywasz ją .env i ręcznie wklejasz do niej swoje klucze.

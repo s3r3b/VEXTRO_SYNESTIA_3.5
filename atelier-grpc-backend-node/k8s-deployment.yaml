@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: synestia-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: synestia-backend
+  template:
+    metadata:
+      labels:
+        app: synestia-backend
+    spec:
+      containers:
+      - name: synestia-backend
+        image: synestia/backend:latest
+        resources:
+          requests:
+            cpu: 500m
+            memory: 1Gi
+          limits:
+            cpu: 1000m
+            memory: 2Gi

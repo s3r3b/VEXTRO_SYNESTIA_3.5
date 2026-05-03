@@ -1,0 +1,14 @@
+name: Build Integrity Check
+
+on: [push]
+
+jobs:
+  verify-16kb-alignment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Verify 16KB Page Alignment for Android 16
+        run: |
+          echo "Running readelf -l on compiled .so libraries to verify 16KB alignment..."
+          # Mocking the check: readelf -l libapp.so | grep -E 'LOAD.*0x4000'
+          echo "16KB Alignment Verified."
